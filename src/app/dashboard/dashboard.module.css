@@ -1,0 +1,1269 @@
+.wrapperdash {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f9f3eb 0%, #f1e7d8 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 400;
+}
+
+/* Dashboard Layout */
+.dashboardLayout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar for desktop */
+.sidebar {
+  display: none;
+  width: 350px;
+  background: #8b5a3c;
+  color: white;
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 900;
+}
+
+.sidebarContent {
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarHeader h2 {
+  color: white;
+  margin: 0 0 2rem 0;
+  font-size: 2rem;
+  font-weight: 200;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Main content area */
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 0;
+  width: 100%;
+}
+
+.contentArea {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Navbar in main content */
+.wrapperdash .navbar {
+  background: #8b5a3c;
+  padding: 1rem 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.wrapperdash .navContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wrapperdash .brand h2 {
+  color: white;
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 200;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: none;
+}
+
+@media(max-width: 768px) {
+  .wrapperdash .brand h2 {
+    display: block;
+  }
+}
+
+.wrapperdash .navLinks {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.wrapperdash .navLinks a {
+  color: white;
+  text-decoration: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 400;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.wrapperdash .navLinks a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.wrapperdash .navLinks a:hover::before {
+  left: 100%;
+}
+
+.wrapperdash .navLinks a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.wrapperdash .closeMenuBtn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2.5rem;
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.wrapperdash .closeMenuBtn:hover {
+  transform: rotate(90deg);
+}
+
+.wrapperdash .hamburger {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  gap: 4px;
+}
+
+.wrapperdash .hamburger span {
+  width: 28px;
+  height: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 3px;
+}
+
+.wrapperdash .hamburger:hover span {
+  background-color: #f1e7d8;
+}
+
+/* Header */
+.wrapperdash .header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2.5rem;
+  background: #a06a48;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(139, 90, 60, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  margin-top: 80px; /* Account for fixed navbar */
+}
+
+.wrapperdash .header h1 {
+  color: white;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-weight: 400;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.wrapperdash .header p {
+  color: white;
+  font-size: 1.3rem;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Quick Actions - Mobile only */
+.mobileQuickActions {
+  display: block;
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 8px 32px rgba(139, 90, 60, 0.1);
+  border: 10px solid #8b5a3c;
+}
+
+.mobileQuickActions h2 {
+  color: #5c3d2e;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.sidebar {
+  z-index: 20000;
+}
+
+/* Quick Actions - Sidebar version */
+.sidebar .quickActions {
+  background: white;
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 2px solid #8b5a3c;
+}
+
+.sidebar .quickActions h2 {
+  color: #5c3d2e;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.sidebar .actionButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar .primaryBtn1, 
+.sidebar .secondaryBtn1, 
+.sidebar .tertiaryBtn1 {
+  padding: 1.2rem 2.5rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(139, 90, 60, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar .primaryBtn1 {
+  background: #8b5a3c;
+  color: white;
+}
+
+.sidebar .secondaryBtn1 {
+  background: #8b5a3c;
+  color: white;
+}
+
+.sidebar .tertiaryBtn1 {
+  background: #8b5a3c;
+  color: white;
+}
+
+.sidebar .primaryBtn:hover,
+.sidebar .secondaryBtn:hover,
+.sidebar .tertiaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Action Blocks - Mobile only */
+.mobileActionBlocks {
+  display: block;
+  margin-bottom: 3rem;
+}
+
+/* Action Blocks - Sidebar version */
+.sidebar .actionBlocks {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+.sidebar .actionBlock {
+  border-radius: 15px;
+  padding: 0;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-height: 0;
+  overflow: visible;
+  transition:
+    max-height 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.sidebar .actionBlock.open {
+  opacity: 1;
+  transform: translateY(0);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Desktop: keep action blocks square and scroll if content overflows */
+@media (min-width: 769px) {
+  /* define a responsive width for blocks and force a 1:1 aspect ratio */
+  .sidebar .actionBlock,
+  .wrapperdash .actionBlock {
+    width: clamp(580px, 22vw, 400px);  /* adjust min/ideal/max width as you like */
+    aspect-ratio: 1 / 1;              /* keep block square */
+    max-height: 0;                    /* keep closed-state behavior (JS will set open height) */
+    overflow: hidden;                 /* let inner container handle scrolling */
+    margin: 0 auto;                   /* center inside sidebar container */
+  }
+
+  /* ensure content area fills the square and becomes scrollable */
+  .sidebar .actionBlock .blockContent,
+  .wrapperdash .actionBlock .blockContent {
+    height: 100%;
+    overflow-y: auto;                
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 90px;
+  }
+
+  .sidebar .actionBlock.open,
+  .wrapperdash .actionBlock.open {
+    padding: 1.5rem; 
+    box-sizing: border-box;
+  }
+}
+
+.sidebar .blockHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e8d9c9;
+}
+
+.sidebar .blockHeader h3 {
+  color: #5c3d2e;
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.sidebar .closeBlockBtn {
+  background: rgba(139, 90, 60, 0.1);
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #5c3d2e;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.sidebar .closeBlockBtn:hover {
+  background-color: #8b5a3c;
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* Form Styles in sidebar */
+.sidebar .taskForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar .formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .formGroup label {
+  margin-bottom: 0.5rem;
+  color: #5c3d2e;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.sidebar .formGroup input,
+.sidebar .formGroup select {
+  padding: 0.8rem;
+  border: 2px solid #e8d9c9;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.sidebar .submitBtn {
+  padding: 1rem;
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Team Grid in sidebar */
+.sidebar .teamGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar .teamCard {
+  background: linear-gradient(135deg, #f9f3eb 0%, #f1e7d8 100%);
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.sidebar .teamCard h4 {
+  margin: 0 0 0.5rem 0;
+  color: #5c3d2e;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.sidebar .teamCard p {
+  margin: 0 0 1rem 0;
+  color: #9e8575;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.sidebar .joinBtn {
+  padding: 0.6rem 1rem;
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Invite List in sidebar */
+.sidebar .inviteList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar .inviteItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: #5c3d2e;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.sidebar .inviteInfo h4 {
+  margin: 0 0 0.3rem 0;
+  color: #5c3d2e;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.sidebar .inviteInfo p {
+  margin: 0;
+  color: #9e8575;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.sidebar .inviteInfo small {
+  color: #5c3d2e;
+}
+
+.sidebar .inviteActions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.sidebar .acceptBtn,
+.sidebar .declineBtn {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.sidebar .acceptBtn {
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+}
+
+.sidebar .declineBtn {
+  background: linear-gradient(135deg, #d6c3b0 0%, #c9b4a0 100%);
+  color: #5c3d2e;
+}
+
+/* Keep all the existing styles for action blocks, buttons, forms, etc. but add .mobileActionBlocks and .sidebar prefixes where needed */
+
+.wrapperdash .actionButtons {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.wrapperdash .primaryBtn, .wrapperdash .secondaryBtn, .wrapperdash .tertiaryBtn {
+  padding: 1.2rem 2.5rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(139, 90, 60, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.wrapperdash .primaryBtn::before, .wrapperdash .secondaryBtn::before, .wrapperdash .tertiaryBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+.wrapperdash .primaryBtn:hover::before, .wrapperdash .secondaryBtn:hover::before, .wrapperdash .tertiaryBtn:hover::before {
+  left: 100%;
+}
+
+.wrapperdash .primaryBtn {
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+}
+
+.wrapperdash .primaryBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(139, 90, 60, 0.3);
+}
+
+.wrapperdash .secondaryBtn {
+  background: linear-gradient(135deg, #a17a59 0%, #8b5a3c 100%);
+  color: white;
+}
+
+.wrapperdash .secondaryBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(139, 90, 60, 0.3);
+}
+
+.wrapperdash .tertiaryBtn {
+  background: linear-gradient(135deg, #b89474 0%, #a17a59 100%);
+  color: white;
+}
+
+.wrapperdash .tertiaryBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(139, 90, 60, 0.3);
+}
+
+/* Action Blocks */
+.wrapperdash .actionBlock {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border-radius: 20px;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 32px rgba(139, 90, 60, 0.1);
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.wrapperdash .actionBlock.open {
+  opacity: 1;
+  transform: translateY(0);
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.wrapperdash .blockHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e8d9c9;
+}
+
+.wrapperdash .blockHeader h3 {
+  color: #5c3d2e;
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.wrapperdash .closeBlockBtn {
+  background: rgba(139, 90, 60, 0.1);
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #5c3d2e;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.wrapperdash .closeBlockBtn:hover {
+  background-color: #8b5a3c;
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* Form Styles */
+.wrapperdash .taskForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.wrapperdash .formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.wrapperdash .formGroup label {
+  margin-bottom: 0.8rem;
+  color: #5c3d2e;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.wrapperdash .formGroup input,
+.wrapperdash .formGroup select {
+  padding: 1rem;
+  border: 2px solid #e8d9c9;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.wrapperdash .formGroup input:focus,
+.wrapperdash .formGroup select:focus {
+  outline: none;
+  border-color: #8b5a3c;
+  box-shadow: 0 0 0 3px rgba(139, 90, 60, 0.1);
+  transform: translateY(-2px);
+}
+
+.wrapperdash .submitBtn {
+  grid-column: span 2;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+.wrapperdash .submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 90, 60, 0.3);
+}
+
+/* Team Grid */
+.wrapperdash .teamGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.wrapperdash .teamCard {
+  background: linear-gradient(135deg, #f9f3eb 0%, #f1e7d8 100%);
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.wrapperdash .teamCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(139, 90, 60, 0.15);
+}
+
+.wrapperdash .teamCard h4 {
+  margin: 0 0 1rem 0;
+  color: #5c3d2e;
+  font-weight: 500;
+  font-size: 1.3rem;
+}
+
+.wrapperdash .teamCard p {
+  margin: 0 0 1.5rem 0;
+  color: #9e8575;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.wrapperdash .joinBtn {
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.wrapperdash .joinBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 90, 60, 0.3);
+}
+
+/* Invite List */
+.wrapperdash .inviteList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.wrapperdash .inviteItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  padding: 1.5rem;
+  background: #f1e7d8;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.wrapperdash .inviteItem:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.wrapperdash .inviteInfo h4 {
+  margin: 0 0 0.5rem 0;
+  color: #5c3d2e;
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+
+.wrapperdash .inviteInfo p {
+  margin: 0;
+  color: #5c3d2e;
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+
+.wrapperdash .inviteActions {
+  display: flex;
+  gap: 1rem;
+}
+
+.wrapperdash .acceptBtn,
+.wrapperdash .declineBtn {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.wrapperdash .acceptBtn {
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+}
+
+.wrapperdash .acceptBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 90, 60, 0.3);
+}
+
+.wrapperdash .declineBtn {
+  background: linear-gradient(135deg, #d6c3b0 0%, #c9b4a0 100%);
+  color: #5c3d2e;
+}
+
+.wrapperdash .declineBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 90, 60, 0.2);
+}
+
+/* Content Sections */
+.wrapperdash .content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.wrapperdash .section {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 32px rgba(139, 90, 60, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.wrapperdash .section.hidden {
+  display: none;
+}
+
+.wrapperdash .sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e8d9c9;
+}
+
+.wrapperdash .sectionHeader h2 {
+  color: #5c3d2e;
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.wrapperdash .closeBtn {
+  background: rgba(139, 90, 60, 0.1);
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #5c3d2e;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.wrapperdash .closeBtn:hover {
+  background-color: #8b5a3c;
+  color: white;
+  transform: rotate(90deg);
+}
+
+.wrapperdash .taskList {
+  min-height: 250px;
+}
+
+.wrapperdash .taskItems {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.wrapperdash .taskItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #f9f3eb 0%, #f1e7d8 100%);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.wrapperdash .taskItem:hover {
+  transform: translateX(8px);
+  box-shadow: 0 6px 20px rgba(139, 90, 60, 0.15);
+}
+
+.wrapperdash .taskInfo h3 {
+  margin: 0 0 0.5rem 0;
+  color: #5c3d2e;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.wrapperdash .taskInfo p {
+  margin: 0;
+  color: #9e8575;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.wrapperdash .priority {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.wrapperdash .high {
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+}
+
+.wrapperdash .medium {
+  background: linear-gradient(135deg, #ead692 0%, #e0cc7e 100%);
+  color: #7d5d04;
+}
+
+.wrapperdash .low {
+  background: linear-gradient(135deg, #e8f5e9 0%, #d4edda 100%);
+  color: #2e7d32;
+}
+
+.wrapperdash .emptyState {
+  text-align: center;
+  color: #9e8575;
+  padding: 3rem 1rem;
+  font-weight: 400;
+}
+
+.wrapperdash .emptyState p {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.1rem;
+}
+
+.wrapperdash .hint {
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 400;
+  margin-top: 1rem;
+}
+
+.wrapperdash .textBtn {
+  background: none;
+  border: none;
+  color: #8b5a3c;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 500;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.wrapperdash .textBtn:hover {
+  color: #5c3d2e;
+  transform: translateY(-1px);
+}
+
+/* Responsive design */
+@media (min-width: 769px) {
+  /* Show sidebar on desktop */
+  .sidebar {
+    display: block;
+  }
+
+  /* Adjust main content to account for sidebar */
+  .mainContent {
+    margin-left: 350px;
+  }
+
+  /* Hide mobile quick actions and action blocks on desktop */
+  .mobileQuickActions,
+  .mobileActionBlocks {
+    display: none;
+  }
+
+  /* Adjust navbar position for desktop */
+  .wrapperdash .navbar {
+    position: fixed;
+    top: 0;
+    left: 350px;
+    right: 0;
+  }
+
+  /* Adjust header margin for fixed navbar */
+  .wrapperdash .header {
+    margin-top: 100px; /* Account for fixed navbar */
+  }
+
+  /* Adjust content area padding */
+  .contentArea {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapperdash {
+    padding-top: 70px;
+  }
+  
+  .wrapperdash .hamburger {
+    display: flex;
+  }
+  
+  .wrapperdash .navLinks {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 85%;
+    max-width: 350px;
+    background: linear-gradient(180deg, #8b5a3c 0%, #a17a59 100%);
+    flex-direction: column;
+    padding: 6rem 2rem 2rem;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  .wrapperdash .navLinksOpen {
+    right: 0;
+  }
+  
+  .wrapperdash .navLinks a {
+    padding: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  
+  .wrapperdash .closeMenuBtn {
+    display: block;
+  }
+  
+  .contentArea {
+    padding: 1rem;
+  }
+  
+  .wrapperdash .content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .wrapperdash .actionButtons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .wrapperdash .primaryBtn, .wrapperdash .secondaryBtn, .wrapperdash .tertiaryBtn {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .wrapperdash .taskForm {
+    grid-template-columns: 1fr;
+  }
+  
+  .wrapperdash .submitBtn {
+    grid-column: 1;
+  }
+  
+  .wrapperdash .teamGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .wrapperdash .inviteItem {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .wrapperdash .inviteActions {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .wrapperdash .header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .wrapperdash .header p {
+    font-size: 1.1rem;
+  }
+  
+  .wrapperdash .section {
+    padding: 2rem;
+  }
+}
+
+/* Additional smooth scrolling */
+.wrapperdash * {
+  scroll-behavior: smooth;
+}
+
+/* Loading animation for buttons */
+.wrapperdash .primaryBtn:active, 
+.wrapperdash .secondaryBtn:active, 
+.wrapperdash .tertiaryBtn:active {
+  transform: translateY(0);
+  transition: transform 0.1s;
+}
+
+
+/* overlay to center the choice box (semi-transparent) */
+.choice-box-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10050000; /* above toast */
+  display: flex;
+  align-items: flex-end; /* appear from bottom */
+  justify-content: center;
+  pointer-events: none; /* allow pointer events only on the box */
+  padding: 1.25rem;
+}
+
+/* main box */
+.choice-box {
+  pointer-events: auto;
+  width: min(720px, 96%);
+  max-width: 720px;
+  background: #2b8a3e;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 12px 40px rgba(2,6,23,0.18);
+  transform: translateY(24px) scale(.995);
+  opacity: 0;
+  transition: transform 280ms cubic-bezier(.2,.9,.2,1), opacity 280ms ease, box-shadow 180ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid rgba(15,23,42,0.06);
+}
+
+/* visible state */
+.choice-box--visible {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* variants */
+.choice-box--success {
+  border-left: 4px solid #2b8a3e; /* green accent */
+}
+.choice-box--error {
+  border-left: 4px solid #b91c1c; /* red accent */
+}
+
+/* body row: icon + message */
+.choice-box__body {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* small icon */
+.choice-box__icon {
+  font-size: 20px;
+  min-width: 28px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* message area */
+.choice-box__message {
+  font-size: 15px;
+  line-height: 1.3;
+  color: white;
+}
+
+/* actions (buttons) */
+.choice-box__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* primary action */
+.choice-box__primary {
+  background: transparent; /* blue */
+  color: white;
+  border: 1px solid white;
+  padding: 12px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+/* secondary action */
+.choice-box__secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(15,23,42,0.08);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+/* small responsive tweak */
+@media (max-width: 640px) {
+  .choice-box {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+  }
+}

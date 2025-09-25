@@ -1,0 +1,1289 @@
+.wrapperdas {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f9f3eb 0%, #f1e7d8 50%, #e8d9c9 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 400;
+  padding-top: 80px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.wrapperdas::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 300px;
+  background: linear-gradient(135deg, rgba(139, 90, 60, 0.1) 0%, rgba(241, 231, 216, 0.3) 100%);
+  z-index: 0;
+}
+
+/* Enhanced Navbar */
+.wrapperdas .navbar {
+  background: #8b5a3c;
+  padding: 1.2rem 0;
+  box-shadow: 0 4px 30px rgba(139, 90, 60, 0.3);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wrapperdas .navbar:hover {
+  box-shadow: 0 8px 40px rgba(139, 90, 60, 0.4);
+  transform: translateY(-2px);
+}
+
+.wrapperdas .navContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wrapperdas .brand h2 {
+  color: white;
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 200;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.wrapperdas .brand h2:hover {
+  transform: scale(1.05);
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.wrapperdas .navLinks {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.wrapperdas .navLinks a {
+  color: white;
+  text-decoration: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 400;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.wrapperdas .navLinks a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.wrapperdas .navLinks a:hover::before {
+  left: 100%;
+}
+
+.wrapperdas .navLinks a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.wrapperdas .closeMenuBtn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2.5rem;
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.wrapperdas .closeMenuBtn:hover {
+  transform: rotate(90deg);
+}
+
+.wrapperdas .hamburger {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.wrapperdas .hamburger:hover {
+  transform: scale(1.1);
+}
+
+.wrapperdas .hamburger span {
+  width: 28px;
+  height: 3px;
+  background-color: white;
+  margin: 3px 0;
+  transition: 0.4s;
+  border-radius: 3px;
+}
+
+.wrapperdas .hamburger:hover span {
+  background-color: #f1e7d8;
+}
+
+/* Enhanced Main Content */
+.wrapperdas .main {
+  padding-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.wrapperdas .teamContainer {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.wrapperdas .header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(249, 243, 235, 0.8) 100%);
+  border-radius: 24px;
+  box-shadow: 
+    0 10px 40px rgba(139, 90, 60, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  margin-top: 1rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.wrapperdas .header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8b5a3c, #a17a59, #8b5a3c);
+}
+
+.wrapperdas .header h1 {
+  color: #5c3d2e;
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.wrapperdas .header p {
+  color: #7d5d4f;
+  font-size: 1.4rem;
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Enhanced Team Info */
+.wrapperdas .teamInfo {
+  background: #8b5a3c;
+  border-radius: 20px;
+  padding: 3rem;
+  margin-bottom: 3rem;
+  box-shadow: 
+    0 12px 40px rgba(139, 90, 60, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wrapperdas .teamInfo:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 20px 60px rgba(139, 90, 60, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.wrapperdas .teamInfo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.wrapperdas .teamInfo:hover::before {
+  transform: translateX(100%);
+}
+
+.wrapperdas .teamHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.wrapperdas .teamHeader h2 {
+  color: white;
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 350;
+  letter-spacing: -0.5px;
+}
+
+.wrapperdas .teamStatus {
+  background: white;
+  color: #8b5a3c;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(139, 90, 60, 0.3);
+}
+
+.wrapperdas .teamDescription {
+  color: white;
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Enhanced Navigation Tabs */
+.wrapperdas .navigationTabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  border-bottom: 2px solid rgba(139, 90, 60, 0.2);
+  padding-bottom: 1.5rem;
+}
+
+.wrapperdas .tab {
+  padding: 1.2rem 2.5rem;
+  border: none;
+  background: rgba(255, 255, 255, 0.6);
+  color: #7d5d4f;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 15px 15px 0 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 400;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-bottom: none;
+}
+
+.wrapperdas .tab::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8b5a3c, #a17a59);
+  transition: all 0.4s ease;
+  transform: translateX(-50%);
+}
+
+.wrapperdas .tab:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-5px);
+  color: #5c3d2e;
+  box-shadow: 0 10px 30px rgba(139, 90, 60, 0.2);
+}
+
+.wrapperdas .tab:hover::before {
+  width: 100%;
+}
+
+.wrapperdas .activeTab {
+  background: rgba(255, 255, 255, 0.9);
+  color: #5c3d2e;
+  box-shadow: 0 8px 25px rgba(139, 90, 60, 0.15);
+}
+
+.wrapperdas .activeTab::before {
+  width: 100%;
+}
+
+/* Enhanced Sections */
+.wrapperdas .section {
+  display: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 243, 235, 0.9) 100%);
+  border-radius: 20px;
+  padding: 3rem;
+  margin-bottom: 3rem;
+  box-shadow: 
+    0 12px 40px rgba(139, 90, 60, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  transform: translateY(30px);
+  animation: sectionAppear 0.6s ease forwards;
+}
+
+@keyframes sectionAppear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wrapperdas .section.active {
+  display: block;
+}
+
+.wrapperdas .sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid rgba(232, 217, 201, 0.8);
+}
+
+.wrapperdas .sectionHeader h3 {
+  color: #5c3d2e;
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 350;
+  letter-spacing: -0.5px;
+}
+
+/* Enhanced Buttons */
+.wrapperdas .inviteBtn {
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 400;
+  box-shadow: 0 6px 20px rgba(139, 90, 60, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.wrapperdas .inviteBtn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transition: all 0.6s ease;
+  transform: translate(-50%, -50%);
+}
+
+.wrapperdas .inviteBtn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.wrapperdas .inviteBtn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(139, 90, 60, 0.4);
+}
+
+/* Enhanced Member Cards */
+.wrapperdas .membersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.wrapperdas .memberCard {
+  background: linear-gradient(135deg, #f9f3eb 0%, #f1e7d8 100%);
+  padding: 2rem;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 6px 25px rgba(139, 90, 60, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.wrapperdas .memberCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.6s ease;
+}
+
+.wrapperdas .memberCard:hover::before {
+  left: 100%;
+}
+
+.wrapperdas .memberCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    0 15px 40px rgba(139, 90, 60, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.wrapperdas .memberAvatar {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(139, 90, 60, 0.3);
+  transition: all 0.3s ease;
+}
+
+.wrapperdas .memberCard:hover .memberAvatar {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.wrapperdas .memberInfo h4 {
+  margin: 0 0 0.8rem 0;
+  color: #5c3d2e;
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+
+.wrapperdas .role {
+  padding: 0.5rem 1.2rem;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.wrapperdas .role.admin {
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+}
+
+.wrapperdas .role.member {
+  background: linear-gradient(135deg, #e8d9c9 0%, #ddccb8 100%);
+  color: #5c3d2e;
+}
+
+.wrapperdas .memberInfo p {
+  margin: 0.5rem 0;
+  color: #7d5d4f;
+  font-weight: 400;
+}
+
+.wrapperdas .memberInfo small {
+  color: #9e8575;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+/* Enhanced Task Items */
+.wrapperdas .tasksList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.wrapperdas .taskItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f9f3eb 0%, #f1e7d8 100%);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 6px 25px rgba(139, 90, 60, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.wrapperdas .taskItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  transform: scaleY(0);
+  transition: transform 0.4s ease;
+}
+
+.wrapperdas .taskItem:hover::before {
+  transform: scaleY(1);
+}
+
+.wrapperdas .taskItem:hover {
+  transform: translateX(10px);
+  box-shadow: 
+    0 12px 35px rgba(139, 90, 60, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.wrapperdas .taskInfo h4 {
+  margin: 0 0 0.8rem 0;
+  color: #5c3d2e;
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+
+.wrapperdas .taskInfo p {
+  margin: 0.5rem 0;
+  color: #7d5d4f;
+  font-weight: 400;
+}
+
+.wrapperdas .dueDate {
+  color: #9e8575;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.wrapperdas .taskMeta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.wrapperdas .priority {
+  padding: 0.6rem 1.4rem;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.wrapperdas .priority.high {
+  background: linear-gradient(135deg, #8b1a1a 0%, #c53030 100%);
+  color: white;
+}
+
+.wrapperdas .priority.medium {
+  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+  color: white;
+}
+
+.wrapperdas .priority.low {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  color: white;
+}
+
+.wrapperdas .viewTaskBtn {
+  padding: 0.8rem 1.8rem;
+  background: transparent;
+  border: 2px solid #8b5a3c;
+  color: #8b5a3c;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.wrapperdas .viewTaskBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: #8b5a3c;
+  transition: left 0.4s ease;
+  z-index: -1;
+}
+
+.wrapperdas .viewTaskBtn:hover::before {
+  left: 0;
+}
+
+.wrapperdas .viewTaskBtn:hover {
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 90, 60, 0.3);
+}
+
+/* Enhanced Invite Items */
+.wrapperdas .invitesList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.wrapperdas .inviteItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f9f3eb 0%, #f1e7d8 100%);
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(139, 90, 60, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+.wrapperdas .inviteItem:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(139, 90, 60, 0.2);
+}
+
+.wrapperdas .inviteInfo h4 {
+  margin: 0 0 0.5rem 0;
+  color: #5c3d2e;
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+
+.wrapperdas .inviteInfo p {
+  margin: 0.5rem 0;
+  color: #7d5d4f;
+  font-weight: 400;
+}
+
+.wrapperdas .inviteInfo small {
+  color: #9e8575;
+  font-weight: 400;
+}
+
+.wrapperdas .inviteActions {
+  display: flex;
+  gap: 1rem;
+}
+
+.wrapperdas .acceptBtn,
+.wrapperdas .declineBtn {
+  padding: 0.8rem 1.8rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.wrapperdas .acceptBtn {
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(139, 90, 60, 0.3);
+}
+
+.wrapperdas .acceptBtn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(139, 90, 60, 0.4);
+}
+
+.wrapperdas .declineBtn {
+  background: linear-gradient(135deg, #e8d9c9 0%, #ddccb8 100%);
+  color: #5c3d2e;
+  box-shadow: 0 4px 15px rgba(139, 90, 60, 0.1);
+}
+
+.wrapperdas .declineBtn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(139, 90, 60, 0.2);
+}
+
+/* Enhanced Invite Form */
+.wrapperdas .inviteForm {
+  background: linear-gradient(135deg, #f9f3eb 0%, #f1e7d8 100%);
+  padding: 2.5rem;
+  border-radius: 16px;
+  margin-top: 3rem;
+  box-shadow: 0 8px 30px rgba(139, 90, 60, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.wrapperdas .inviteForm h4 {
+  margin: 0 0 1.5rem 0;
+  color: #5c3d2e;
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.wrapperdas .formGroup {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.wrapperdas .usernameInput {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  border: 2px solid #e8d9c9;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.wrapperdas .usernameInput:focus {
+  outline: none;
+  border-color: #8b5a3c;
+  box-shadow: 0 0 0 3px rgba(139, 90, 60, 0.1);
+  transform: translateY(-2px);
+}
+
+.wrapperdas .sendInviteBtn {
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(139, 90, 60, 0.3);
+}
+
+.wrapperdas .sendInviteBtn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(139, 90, 60, 0.4);
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 968px) {
+  .wrapperdas .teamContainer {
+    padding: 1.5rem;
+  }
+  
+  .wrapperdas .header h1 {
+    font-size: 2.8rem;
+  }
+  
+  .wrapperdas .membersGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .wrapperdas .navigationTabs {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapperdas {
+    padding-top: 70px;
+  }
+  
+  .wrapperdas .hamburger {
+    display: flex;
+  }
+  
+  .wrapperdas .navLinks {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 85%;
+    max-width: 350px;
+    background: linear-gradient(180deg, #8b5a3c 0%, #a17a59 100%);
+    flex-direction: column;
+    padding: 6rem 2rem 2rem;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1001;
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+    gap: 0;
+  }
+  
+  .wrapperdas .navLinksOpen {
+    right: 0;
+  }
+  
+  .wrapperdas .navLinks a {
+    padding: 1.2rem 1.5rem;
+    margin: 0.5rem 0;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+  
+  .wrapperdas .closeMenuBtn {
+    display: block;
+  }
+  
+  .wrapperdas .teamContainer {
+    padding: 1rem;
+  }
+  
+  .wrapperdas .header {
+    padding: 2rem 1.5rem;
+    margin: 1rem 0 2rem 0;
+  }
+  
+  .wrapperdas .header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .wrapperdas .header p {
+    font-size: 1.1rem;
+  }
+  
+  .wrapperdas .teamInfo {
+    padding: 2rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .wrapperdas .teamHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .wrapperdas .navigationTabs {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .wrapperdas .tab {
+    border-radius: 12px;
+    text-align: center;
+  }
+  
+  .wrapperdas .section {
+    padding: 2rem 1.5rem;
+  }
+  
+  .wrapperdas .taskItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .wrapperdas .taskMeta {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  
+  .wrapperdas .inviteItem {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .wrapperdas .inviteActions {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .wrapperdas .formGroup {
+    flex-direction: column;
+  }
+  
+  .wrapperdas .usernameInput {
+    width: 100%;
+  }
+  
+  .wrapperdas .sendInviteBtn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapperdas .header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .wrapperdas .teamHeader h2 {
+    font-size: 1.6rem;
+  }
+  
+  .wrapperdas .sectionHeader {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .wrapperdas .memberCard {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+}
+
+/* Loading animation for better UX */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wrapperdas .teamContainer > * {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.wrapperdas .teamContainer > *:nth-child(1) { animation-delay: 0.1s; }
+.wrapperdas .teamContainer > *:nth-child(2) { animation-delay: 0.2s; }
+.wrapperdas .teamContainer > *:nth-child(3) { animation-delay: 0.3s; }
+.wrapperdas .teamContainer > *:nth-child(4) { animation-delay: 0.4s; }
+
+/* -------------------------
+   Form Team: styles matching the wrapperdas theme
+   ------------------------- */
+
+.wrapperdas .formTeam .formGroup {
+  display: flex;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.wrapperdas .formTeam {
+  background: linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(249,243,235,0.95) 100%);
+  padding: 2.2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(232,217,201,0.9);
+  box-shadow:
+    0 10px 30px rgba(139,90,60,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* labels inside the form */
+.wrapperdas .formTeam label {
+  display: block;
+  color: #5c3d2e;
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+
+/* Text inputs (match usernameInput feel) */
+.wrapperdas .formTeam .input,
+.wrapperdas .formTeam .textarea {
+  width: 100%;
+  padding: 0.95rem 1.2rem;
+  border-radius: 12px;
+  border: 2px solid #e8d9c9;
+  background: rgba(255,255,255,0.9);
+  font-size: 1rem;
+  color: #5c3d2e;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 18px rgba(139,90,60,0.04);
+}
+
+/* consistent textarea sizing */
+.wrapperdas .formTeam .textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* focus states */
+.wrapperdas .formTeam .input:focus,
+.wrapperdas .formTeam .textarea:focus {
+  outline: none;
+  border-color: #8b5a3c;
+  box-shadow: 0 6px 24px rgba(139,90,60,0.08);
+  transform: translateY(-2px);
+}
+
+/* Primary action button — matches invite button style */
+.wrapperdas .formTeam .primaryBtn {
+  padding: 1rem 1.8rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #8b5a3c 0%, #a17a59 100%);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(139,90,60,0.18);
+  transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ripple-ish hover */
+.wrapperdas .formTeam .primaryBtn::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* primary hover/focus */
+.wrapperdas .formTeam .primaryBtn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 42px rgba(139,90,60,0.24);
+}
+
+/* disabled state */
+.wrapperdas .formTeam .primaryBtn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 6px 18px rgba(139,90,60,0.08);
+}
+
+/* smaller helper text under inputs */
+.wrapperdas .formTeam .help {
+  display: block;
+  margin-top: 0.5rem;
+  color: #9e8575;
+  font-size: 0.9rem;
+}
+
+/* ensure form groups stack nicely (override global .formGroup flex if needed) */
+.wrapperdas .formTeam .formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+/* grid for larger fields (two-column on wide screens) */
+.wrapperdas .formTeam .twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .wrapperdas .formTeam {
+    padding: 1.6rem;
+  }
+  .wrapperdas .formTeam .twoCol {
+    grid-template-columns: 1fr;
+  }
+  .wrapperdas .formTeam .radioGroup {
+    gap: 0.6rem;
+  }
+}
+
+/* small accessibility focus ring for keyboard users */
+.wrapperdas .formTeam input:focus-visible,
+.wrapperdas .formTeam textarea:focus-visible,
+.wrapperdas .formTeam .primaryBtn:focus-visible {
+  outline: 3px solid rgba(139,90,60,0.12);
+  outline-offset: 2px;
+}
+
+
+
+.teamSelect {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  margin-right: 0.75rem; /* spacing from button */
+}
+
+.teamSelect:focus {
+  border-color: #888;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+}
+
+
+/* -----------------------
+   Toasts (bottom-right slide-in)
+   ----------------------- */
+
+.toastContainer {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  pointer-events: none; /* allow clicks through gap; each toast will enable pointer events */
+}
+
+/* individual toast box */
+.toast {
+  pointer-events: auto;
+  min-width: 220px;
+  max-width: 360px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(12, 20, 30, 0.12);
+  background: #16a34a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transform: translateX(120%); /* start off-screen right */
+  opacity: 0;
+  transition: transform 360ms cubic-bezier(.2,.9,.25,1), opacity 360ms ease;
+  border-left: 4px solid transparent;
+}
+
+/* success / error color accents */
+.toastSuccess {
+  border-left-color: #16a34a; /* green */
+}
+.toastError {
+  border-left-color: #dc2626; /* red */
+}
+
+/* when the toast is mounted, animate into view by overriding transform/opacity.
+   We rely on CSS only: immediately after mount the element will be at transform:translateX(120%) and opacity:0,
+   but because React renders it directly we need to force reflow to allow transition. However many browsers will animate.
+   If you find it doesn't animate, you can add tiny JS class toggles — but in practice this works. */
+.toast[role="status"] {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* message */
+.toastMessage {
+  flex: 1 1 auto;
+  margin-right: 8px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+/* close button */
+.toastCloseBtn {
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  color: rgba(0,0,0,0.6);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+}
+.toastCloseBtn:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+/* -----------------------
+   Confirm modal (box)
+   ----------------------- */
+
+.confirmOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 10, 0.45);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.confirmBox {
+  width: 100%;
+  max-width: 520px;
+  background: #16a34a;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 18px 40px rgba(8, 12, 20, 0.18);
+  transform: translateY(6px);
+  animation: confirmPop 220ms cubic-bezier(.2,.9,.25,1);
+}
+
+@keyframes confirmPop {
+  from { transform: translateY(20px) scale(.995); opacity: 0 }
+  to   { transform: translateY(0) scale(1); opacity: 1 }
+}
+
+.confirmTitle {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+}
+
+.confirmMessage {
+  margin: 0 0 16px 0;
+  color: white;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.confirmBtns {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Cancel / Confirm buttons in modal */
+.confirmCancel {
+  background: transparent;
+  border: 1px solid #e6e9ee;
+  padding: 12px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+}
+.confirmCancel:hover {
+  background: #f7f9fc;
+  color: #000;
+}
+
+.confirmOk {
+  background: #0b5cff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.confirmOk:hover {
+  filter: brightness(.95);
+}
