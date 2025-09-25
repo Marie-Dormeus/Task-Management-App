@@ -1,2 +1,9 @@
 /mvnw text eol=lf
 *.cmd text eol=crlf
+
+# Treat everything in backend as Java source
+backend/* linguist-detectable=true
+
+# Ignore frontend code in this branch
+*.js linguist-vendored
+*.css linguist-vendored
